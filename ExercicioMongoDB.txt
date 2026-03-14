@@ -1,0 +1,40 @@
+use biblioteca
+
+db.livros.insertMany([
+{
+titulo: "Dom Casmurro",
+autor: "Machado de Assis",
+ano: 1899,
+categoria: "Romance",
+paginas: 256,
+disponivel: true
+},
+{
+titulo: "O Cortiço",
+autor: "Aluísio Azevedo",
+ano: 1890,
+categoria: "Romance",
+paginas: 368,
+disponivel: true
+},
+{
+titulo: "Capitães da Areia",
+autor: "Jorge Amado",
+ano: 1937,
+categoria: "Romance",
+paginas: 288,
+disponivel: false
+}
+])
+
+db.livros.find()
+
+db.livros.find({autor:"Machado de Assis"})
+
+db.livros.find({ano:{$gt:1950}})
+
+db.livros.find({paginas:{$lt:200}})
+
+db.livros.find({disponivel:false})
+
+db.livros.find({categoria:"Romance"})
